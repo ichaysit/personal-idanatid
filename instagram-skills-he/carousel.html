@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>8 סקילים ל-Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0E18; --card:#151929; --card2:#1B2035; --line:rgba(255,255,255,.09);
+  --ink:#F5F1E8; --mute:#9AA0B8; --dim:#6B7190;
+  --or:#FF7A3D; --or2:#FFB547; --vi:#9B8CFF; --gr:#4ADE9B; --rd:#FF6B7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05060b;font-family:'Heebo',sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);padding:84px 80px 0;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 520px at 100% 0%,rgba(255,122,61,.20),transparent 65%),
+  radial-gradient(640px 560px at 0% 100%,rgba(155,140,255,.16),transparent 65%);pointer-events:none}
+.slide::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:54px 54px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);pointer-events:none}
+.slide>*{position:relative;z-index:1}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.count{font-family:'JetBrains Mono';font-weight:700;font-size:26px;color:var(--mute);direction:ltr}
+.count b{color:var(--or)}
+.tag{font-family:'Rubik';font-weight:700;font-size:24px;letter-spacing:.5px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:10px 22px;border-radius:999px}
+/* bottom bar */
+.bottom{position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.prog{display:flex;gap:8px;direction:rtl}
+.prog i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+.prog i.on{width:56px;background:var(--or)}
+.swipe{font-family:'Rubik';font-weight:700;font-size:26px;color:var(--mute);display:flex;align-items:center;gap:12px}
+.swipe span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:28px}
+/* skill header */
+.head{display:flex;align-items:center;gap:30px}
+.ico{width:128px;height:128px;border-radius:34px;display:grid;place-items:center;flex:none;box-shadow:0 20px 50px -18px var(--c),inset 0 1px 0 rgba(255,255,255,.35);background:linear-gradient(145deg,var(--c),var(--c2))}
+.ico svg{width:66px;height:66px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.name{font-family:'Rubik';font-weight:800;font-size:104px;line-height:1;letter-spacing:-3px;direction:ltr;unicode-bidi:isolate}
+.name em{font-style:normal;color:var(--c)}
+.stars{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-family:'Heebo';font-weight:700;font-size:26px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:8px 20px}
+.stars svg{width:26px;height:26px}
+.lead{font-family:'Heebo';font-weight:500;font-size:44px;line-height:1.35;margin:40px 0 44px;max-width:900px;color:#E7E3DA}
+.lead b{font-weight:800;color:var(--c);}
+/* demo card */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:36px;padding:34px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.pane{border-radius:22px;padding:26px 28px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.pane.good{background:linear-gradient(180deg,rgba(74,222,155,.09),rgba(74,222,155,.03));border-color:rgba(74,222,155,.35)}
+.lbl{font-family:'JetBrains Mono';font-size:20px;font-weight:600;letter-spacing:2px;color:var(--dim);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.pane.good .lbl{color:var(--gr)}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
+.txt{font-size:27px;line-height:1.55;color:#C9CCDA}
+.txt s{color:var(--rd);text-decoration-thickness:2px}
+.txt code,.ic{font-size:22px;background:rgba(255,255,255,.08);border-radius:8px;padding:2px 9px;color:var(--ink)}
+.mid{display:flex;justify-content:center;margin:-6px 0}
+.pill{position:relative;z-index:2;font-family:'JetBrains Mono';font-weight:700;font-size:22px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;display:inline-flex;gap:10px;align-items:center;direction:ltr;margin:14px 0}
+.pill i{width:12px;height:12px;border-radius:4px;background:var(--c);display:inline-block}
+.prompt{font-family:'JetBrains Mono';font-size:24px;direction:ltr;text-align:left;background:#0A0C15;border:1px solid var(--line);border-radius:16px;padding:18px 22px;color:var(--ink)}
+.prompt .p{color:var(--c)} .prompt .s{color:var(--or2)}
+.cap{font-size:25px;line-height:1.5;color:var(--mute);text-align:center;margin-top:24px}
+.bubble{background:rgba(255,255,255,.08);border-radius:22px 22px 6px 22px;padding:16px 24px;font-size:27px;display:inline-block;margin-bottom:16px}
+.say{display:flex;gap:14px;align-items:flex-start;font-size:27px;line-height:1.5}
+.say .ast{color:var(--or);font-size:30px;line-height:1.3;flex:none}
+.badge{display:inline-block;font-family:'Rubik';font-weight:700;font-size:23px;padding:6px 16px;border-radius:999px;margin-top:16px}
+.badge.r{background:rgba(255,107,122,.15);color:var(--rd)} .badge.g{background:rgba(74,222,155,.15);color:var(--gr)}
+.codeblk{font-family:'JetBrains Mono';direction:ltr;text-align:left;background:#0A0C15;border-radius:14px;padding:16px 20px;font-size:22px;color:#E9E6FF;margin-top:16px}
+.codeblk .k{color:var(--vi)} .codeblk .a{color:var(--or2)} .codeblk .v{color:var(--gr)}
+ol.steps{list-style:none;counter-reset:s;margin-top:14px}
+ol.steps li{counter-increment:s;display:flex;align-items:center;gap:16px;font-size:27px;margin:12px 0;color:#DADCE6}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:12px;background:var(--c);color:#0C0E18;font-family:'Rubik';font-weight:800;font-size:22px;display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+
+<!-- SVG icon defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="3.75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="3.75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="m8 7.5 3 1.5-3 1.5z"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+    <symbol id="i-mem" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 4.6 2.4 7.1 8 8-5.6.9-7.4 3.4-8 8-.6-4.6-2.4-7.1-8-8 5.6-.9 7.4-3.4 8-8z"/><path d="M19 16c.3 1.8 1 2.6 3 3-2 .4-2.7 1.2-3 3-.3-1.8-1-2.6-3-3 2-.4 2.7-1.2 3-3z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="#FFB547" stroke="none" d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1 · COVER ============ -->
+<section class="slide" id="s1">
+  <div class="top"><span class="tag">Claude · מדריך מהיר</span><span class="count"><b>01</b> / 10</span></div>
+  <h1 style="font-family:Rubik;font-weight:900;font-size:128px;line-height:1.02;letter-spacing:-3px;margin-top:10px">
+    8 סקילים<br>ל־Claude<br><span style="background:linear-gradient(90deg,#FF7A3D,#FFB547);-webkit-background-clip:text;color:transparent">שחייבים להתקין</span>
+  </h1>
+  <p style="font-size:42px;font-weight:500;color:var(--mute);margin-top:30px">מהבסיסי — <b style="color:var(--ink);font-weight:800">ועד הכי חזק</b> ↓</p>
+
+  <div style="position:absolute;left:80px;right:80px;bottom:140px;height:470px;display:flex;align-items:flex-end;gap:16px;direction:rtl" id="stairs"></div>
+
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 2 · i-have-adhd ============ -->
+<section class="slide" data-c="#FF7A3D" data-c2="#E0442A" data-i="i-bolt" data-n="02">
+  <div class="head"><div class="ico"><svg><use href="#i-bolt"/></svg></div>
+    <div><div class="name"><em>/</em>i-have-adhd</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">65K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">Claude נותן לך <b>קודם את התשובה</b> — בלי חפירות, בצעדים ממוספרים.</p>
+  <div class="card">
+    <div class="pane"><div class="lbl"><span class="dot"></span>Claude · לפני</div>
+      <p class="txt"><s>שאלה מצוינת! תן לי לחשוב.</s> תהליך ההתחברות שלך בנוי מכמה חלקים: ה‑middleware, אימות הטוקן והעוגיות. בקובץ <code>src/auth.ts</code>, נראה שהפונקציה <code>verifyToken</code> משתמשת ב‑API ישן… <s>מקווה שזה עוזר!</s></p></div>
+    <div class="mid"><span class="pill"><i></i>/i-have-adhd</span></div>
+    <div class="pane good"><div class="lbl"><span class="dot"></span>Claude · אחרי</div>
+      <p class="txt" style="color:var(--ink);font-weight:700">ערוך את <code>src/auth.ts:42</code> כדי לעדכן את אימות הטוקן.</p>
+      <ol class="steps">
+        <li><span>פתח את <code class="ic mono">src/auth.ts</code></span></li>
+        <li><span>החלף את <code class="ic mono">verifyToken</code> (שורות 42–58)</span></li>
+        <li><span>הרץ <code class="ic mono">npm test -- auth.spec.ts</code></span></li>
+      </ol>
+      <p class="txt" style="color:var(--gr);font-weight:700;margin-top:6px">אחר כך: הדבק את שורת השגיאה הראשונה אם טסט נכשל.</p></div>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 3 · astryx ============ -->
+<section class="slide" data-c="#5B8CFF" data-c2="#3A5BE0" data-n="03">
+  <div class="head"><div class="ico"><svg><use href="#i-grid"/></svg></div>
+    <div><div class="name"><em>/</em>astryx</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">35K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">Claude בונה את הממשקים שלך עם <b>מערכת העיצוב של Meta</b> — ולא „בסגנון AI”.</p>
+  <div class="card">
+    <div class="prompt"><span class="p">›</span> astryx build <span class="s">"דשבורד של הנתונים שלי"</span></div>
+    <div style="margin-top:20px;background:#F6F7FB;border-radius:18px;padding:22px;direction:ltr;color:#1A1D2B;font-family:Heebo">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px"><span>Active users</span><span style="color:#8A90A6;font-weight:500">Last 7 days ▾</span></div>
+      <svg viewBox="0 0 800 210" style="width:100%;height:210px;margin-top:8px">
+        <g stroke="#E4E6EE" stroke-width="1"><line x1="0" y1="40" x2="800" y2="40"/><line x1="0" y1="95" x2="800" y2="95"/><line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="205" x2="800" y2="205"/></g>
+        <path d="M0 60 C120 40 200 120 320 140 S520 160 600 90 S740 30 800 40" fill="none" stroke="#5B8CFF" stroke-width="4"/>
+        <path d="M0 120 C100 100 200 170 330 175 S520 150 610 110 S720 70 800 85" fill="none" stroke="#FF7A3D" stroke-width="4"/>
+        <path d="M0 160 C150 150 250 130 380 150 S560 120 640 130 S760 140 800 128" fill="none" stroke="#9B8CFF" stroke-width="4"/>
+      </svg>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px">
+        <div style="background:#fff;border:1px solid #E4E6EE;border-radius:12px;padding:12px"><div style="font-size:14px;color:#8A90A6">Visitors</div><div style="font-weight:800;font-size:24px">27.3K <span style="color:#1FA971;font-size:14px">+18%</span></div></div>
+        <div style="background:#fff;border:1px solid #E4E6EE;border-radius:12px;padding:12px"><div style="font-size:14px;color:#8A90A6">Page views</div><div style="font-weight:800;font-size:24px">48.2K <span style="color:#1FA971;font-size:14px">+12%</span></div></div>
+        <div style="background:#fff;border:1px solid #E4E6EE;border-radius:12px;padding:12px"><div style="font-size:14px;color:#8A90A6">Avg. session</div><div style="font-weight:800;font-size:24px">4.5m <span style="color:#E0442A;font-size:14px">−14%</span></div></div>
+        <div style="background:#fff;border:1px solid #E4E6EE;border-radius:12px;padding:12px"><div style="font-size:14px;color:#8A90A6">Bounce rate</div><div style="font-weight:800;font-size:24px">42.3% <span style="color:#1FA971;font-size:14px">−8%</span></div></div>
+      </div>
+    </div>
+    <p class="cap"><b style="color:var(--ink)">150 קומפוננטות, 7 ערכות נושא ותבניות מוכנות</b> — Claude כבר לא מתחיל מדף ריק.</p>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 4 · brag ============ -->
+<section class="slide" data-c="#FFB547" data-c2="#FF7A3D" data-n="04">
+  <div class="head"><div class="ico"><svg><use href="#i-rocket"/></svg></div>
+    <div><div class="name"><em>/</em>brag</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">23.6K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">פקודה אחת — והפרויקט שלך הופך ל<b>סרטון השקה</b>, כולל מוזיקה.</p>
+  <div class="card" style="display:flex;gap:28px;align-items:stretch">
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+      <div class="pane"><div class="lbl">הפרויקט שלך</div>
+        <div class="mono" style="font-size:23px;line-height:1.65;color:#C9CCDA;text-align:left">▸ my-app/<br>&nbsp;&nbsp;├ src/<br>&nbsp;&nbsp;├ public/<br>&nbsp;&nbsp;└ README.md</div></div>
+      <div class="prompt"><span class="p">›</span> /brag</div>
+      <div class="pane good" style="flex:1"><div class="lbl"><span class="dot"></span>מה מקבלים</div>
+        <div class="txt" style="color:var(--ink);line-height:1.9">🎬 סרטון השקה<br>🎵 מוזיקה משלו<br>✍️ טקסט מוכן לשיתוף</div></div>
+    </div>
+    <div style="width:330px;border-radius:40px;background:#000;border:6px solid #2A2F45;padding:34px 26px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(260px 260px at 80% 15%,rgba(255,181,71,.35),transparent 70%)"></div>
+      <div style="position:relative;font-family:JetBrains Mono;font-size:15px;letter-spacing:3px;color:var(--or2)">פקודה אחת</div>
+      <div style="position:relative;font-family:Rubik;font-weight:900;font-size:50px;line-height:1.05;margin-top:12px">האתר שלך,<br>עכשיו<br><span style="color:var(--or2)">סרטון השקה.</span></div>
+      <div style="position:absolute;bottom:28px;left:26px;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#000;font-size:22px">▶</div>
+    </div>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 5 · floorplan ============ -->
+<section class="slide" data-c="#4ADE9B" data-c2="#14A46C" data-n="05">
+  <div class="head"><div class="ico"><svg><use href="#i-map"/></svg></div>
+    <div><div class="name"><em>/</em>floorplan</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">7.7K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">Claude קורא את הקוד שלך ומצייר <b>מפה של האפליקציה</b> — בהסבר פשוט.</p>
+  <div class="card">
+    <div style="position:relative;height:460px;background:#07080F;border-radius:22px;border:1px solid var(--line);overflow:hidden">
+      <svg viewBox="0 0 860 460" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke-width="2">
+        <path d="M330 95 H520 V300 H560" stroke="#4ADE9B"/>
+        <path d="M330 110 H480 V330 H560" stroke="#3A4060"/>
+        <path d="M330 280 H450 V360 H560" stroke="#4ADE9B"/>
+        <path d="M330 300 H420 V420 H860" stroke="#3A4060"/>
+        <path d="M860 70 H720 V300" stroke="#3A4060"/>
+        <path d="M0 200 H40" stroke="#3A4060"/>
+        <circle cx="560" cy="300" r="5" fill="#4ADE9B"/><circle cx="560" cy="360" r="5" fill="#4ADE9B"/><circle cx="330" cy="95" r="5" fill="#4ADE9B"/><circle cx="330" cy="280" r="5" fill="#4ADE9B"/>
+      </svg>
+      <div style="position:absolute;right:28px;top:28px;width:300px;background:#141828;border:1px solid var(--line);border-radius:16px;padding:18px">
+        <div style="font-weight:800;font-size:22px">📬 ניוזלטר ומיילים</div>
+        <div style="font-size:17px;color:var(--mute);line-height:1.45;margin-top:8px">ההרשמות נשלחות לספק המיילים, וכלים שבונים את הניוזלטר השבועי…</div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:15px"><span style="color:var(--dim)">2 מודולים</span><span style="color:var(--gr)">● שינוי 1</span></div></div>
+      <div style="position:absolute;right:28px;top:230px;width:300px;background:#141828;border:1px solid var(--line);border-radius:16px;padding:18px">
+        <div style="font-weight:800;font-size:22px">🖥️ האתר הראשי</div>
+        <div style="font-size:17px;color:var(--mute);line-height:1.45;margin-top:8px">עמוד הבית, דף הלינקים, קביעת פגישות והשותפים של השבוע…</div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:15px"><span style="color:var(--dim)">3 מודולים</span></div></div>
+      <div style="position:absolute;left:28px;top:200px;width:310px;background:#141828;border:1px solid rgba(74,222,155,.4);border-radius:16px;padding:18px">
+        <div style="font-weight:800;font-size:22px">📚 הספרייה</div>
+        <div style="font-size:17px;color:var(--mute);line-height:1.45;margin-top:8px">הלב של האפליקציה: רשימת הכלים, דף לכל כלי ודפי „חלופה חינמית ל‑X”…</div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:15px"><span style="color:var(--dim)">5 מודולים</span><span style="color:var(--gr)">● שינוי 1</span></div></div>
+    </div>
+    <p class="cap">כל חלק באפליקציה בכרטיס משלו, <b style="color:var(--ink)">מוסבר בעברית</b>, עם כל הקשרים ביניהם.</p>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 6 · rea-video ============ -->
+<section class="slide" data-c="#9B8CFF" data-c2="#6A4FF0" data-n="06">
+  <div class="head"><div class="ico"><svg><use href="#i-lens"/></svg></div>
+    <div><div class="name"><em>/</em>rea-video</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">16.9K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">מפרק <b>כל סרטון ויראלי</b>, שוט אחרי שוט, ואומר לך איך לשחזר אותו.</p>
+  <div class="card">
+    <div class="prompt" style="direction:rtl;text-align:right;font-family:Heebo;font-size:25px"><span class="p">‹</span> פרק לי את הסרטון הזה: <span class="mono s">reel-viral.mp4</span></div>
+    <table style="width:100%;border-collapse:collapse;margin-top:20px;font-size:25px">
+      <thead><tr style="font-family:'JetBrains Mono';font-size:18px;letter-spacing:1px;color:var(--dim);text-align:right">
+        <th style="padding:12px 10px;font-weight:600">שוט</th><th style="font-weight:600">זמן</th><th style="font-weight:600">איך נעשה</th><th style="font-weight:600">איך משחזרים</th></tr></thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:20px 10px">1</td><td class="mono">0:00</td><td><span class="badge g" style="margin:0;font-size:19px">צולם</span></td><td>מול המצלמה, זווית אחת</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:20px 10px">2</td><td class="mono">0:03</td><td><span class="badge" style="margin:0;font-size:19px;background:rgba(155,140,255,.18);color:var(--vi)">AI</span></td><td>הפרומפט של השוט, והמודל</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:20px 10px">3</td><td class="mono">0:07</td><td><span class="badge" style="margin:0;font-size:19px;background:rgba(91,140,255,.18);color:#86A8FF">קוד</span></td><td>טקסט מונפש — לשחזר בקוד</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:20px 10px">4</td><td class="mono">0:11</td><td><span class="badge g" style="margin:0;font-size:19px">צולם</span></td><td>הקלטת מסך ידנית</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">כולל החיתוכים, הקצב, המוזיקה וכל אפקט סאונד.<br><b style="color:var(--ink)">דוח בשבילך, קובץ בשביל ה‑AI שלך.</b></p>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 7 · ponytail ============ -->
+<section class="slide" data-c="#FF6B9A" data-c2="#D63C74" data-n="07">
+  <div class="head"><div class="ico"><svg><use href="#i-cut"/></svg></div>
+    <div><div class="name"><em>/</em>ponytail</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">206K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">Claude כותב <b>כמה שפחות קוד</b> — בלי לוותר אף פעם על אבטחה.</p>
+  <div class="card">
+    <div class="pane"><div class="lbl"><span class="dot"></span>Claude · בלי הסקיל</div>
+      <div style="text-align:left"><span class="bubble">תוסיף בורר תאריכים לטופס.</span></div>
+      <div class="say"><span class="ast">✳</span><span style="color:#C9CCDA">אני מתקין ספריית לוח שנה וכותב את הקומפוננטה מאפס…</span></div>
+      <span class="badge r">335 שורות</span></div>
+    <div class="mid"><span class="pill"><i></i>/ponytail</span></div>
+    <div class="pane good"><div class="lbl"><span class="dot"></span>Claude · עם הסקיל</div>
+      <div class="say"><span class="ast">✳</span><span style="font-weight:700">קומפוננטת ה‑Input כבר קיימת, ולכל דפדפן יש בורר תאריכים מובנה — אני פשוט מחבר ביניהם.</span></div>
+      <div class="codeblk">&lt;<span class="k">Input</span> <span class="a">type</span>=<span class="v">"date"</span> <span class="a">name</span>=<span class="v">"date"</span> <span class="a">required</span> /&gt;</div>
+      <span class="badge g">10 שורות</span></div>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 8 · claude-mem ============ -->
+<section class="slide" data-c="#FF8A4C" data-c2="#B8381E" data-n="08">
+  <div class="head"><div class="ico"><svg><use href="#i-mem"/></svg></div>
+    <div><div class="name"><em>/</em>claude-mem</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">122K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">Claude <b>זוכר את כל מה</b> שעשיתם ביחד — מסשן לסשן.</p>
+  <div class="card">
+    <div class="pane"><div class="lbl"><span class="dot"></span>סשן חדש · בלי הסקיל</div>
+      <div style="text-align:left"><span class="bubble">איך פתרנו את ההתחברות בשבוע שעבר?</span></div>
+      <div class="say"><span class="ast">✳</span><span style="color:#C9CCDA">אין לי גישה לסשנים הקודמים שלנו.</span></div></div>
+    <div class="mid"><span class="pill"><i></i>/claude-mem</span></div>
+    <div class="pane good"><div class="lbl"><span class="dot"></span>סשן חדש · עם הסקיל</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+        <div style="display:flex;gap:16px;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:12px 16px;font-size:24px"><span class="mono" style="color:var(--gr);font-size:20px;width:70px">יום ב׳</span>ההתחברות עברה ל‑JWT</div>
+        <div style="display:flex;gap:16px;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:12px 16px;font-size:24px"><span class="mono" style="color:var(--gr);font-size:20px;width:70px">יום ב׳</span>תוקן באג פקיעת הטוקן</div>
+        <div style="display:flex;gap:16px;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:12px 16px;font-size:24px"><span class="mono" style="color:var(--gr);font-size:20px;width:70px">יום ג׳</span>הטוקנים נשמרים בעוגיות מאובטחות</div>
+      </div>
+      <div class="say"><span class="ast">✳</span><span style="font-weight:700">ביום שני עברנו ל‑JWT, ובאותו יום תיקנו את פקיעת הטוקן.</span></div></div>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 9 · skill-creator ============ -->
+<section class="slide" data-c="#FFC857" data-c2="#E58A1F" data-n="09">
+  <div class="head"><div class="ico"><svg><use href="#i-spark"/></svg></div>
+    <div><div class="name"><em>/</em>skill-creator</div><div class="stars"><svg><use href="#i-star"/></svg><span class="ltr">205K</span> כוכבים ב‑GitHub</div></div></div>
+  <p class="lead">הסקיל הרשמי של Anthropic: Claude <b>יוצר סקילים משלו</b> — ובודק אותם.</p>
+  <div class="card">
+    <div class="pane"><div class="lbl">אתה</div>
+      <div style="text-align:left"><span class="bubble" style="margin:0">כל יום שישי, תהפוך את הסיכומים שלי לדוח — בסגנון שלי.</span></div></div>
+    <div class="mid"><span class="pill"><i></i>/skill-creator</span></div>
+    <div class="pane good"><div class="lbl"><span class="dot"></span>Claude יוצר את הסקיל</div>
+      <div class="codeblk" style="font-size:21px;line-height:1.6;margin-top:0"><b style="color:#fff">SKILL.md</b><br><span class="a">name:</span> weekly-report<br><span class="a">description:</span> <span class="v" style="font-family:Heebo;direction:rtl;unicode-bidi:isolate">הופך את הסיכומים של השבוע לדוח של יום שישי</span></div>
+      <ol class="steps">
+        <li>כותב טיוטה ראשונה</li>
+        <li>בודק אותה על הדוגמאות שלך</li>
+        <li>משפר אותה עד שהיא מושלמת</li>
+      </ol></div>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe">החליקו <span>←</span></div></div>
+</section>
+
+<!-- ============ 10 · CTA ============ -->
+<section class="slide" id="s10">
+  <div class="top"><span class="tag">שמרו את הפוסט 🔖</span><span class="count"><b>10</b> / 10</span></div>
+  <div id="grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:44px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:44px;margin-top:10px"></div>
+  <div style="text-align:center;margin-top:56px">
+    <div style="font-family:Rubik;font-weight:800;font-size:64px">כתבו בתגובות</div>
+    <div style="display:inline-block;margin-top:26px;font-family:Rubik;font-weight:900;font-size:150px;line-height:1;letter-spacing:4px;padding:26px 70px 34px;border-radius:40px;background:linear-gradient(135deg,#FF7A3D,#FFB547);color:#1A0E06;box-shadow:0 30px 80px -20px rgba(255,122,61,.7);transform:rotate(-2deg);direction:ltr">SKILLS</div>
+    <p style="font-size:38px;line-height:1.5;color:#D6D3CB;margin-top:36px">ואשלח לכם את <b style="color:var(--ink)">8 הלינקים</b>,<br>עם מדריך התקנה לכל אחד — בכמה דקות.</p>
+  </div>
+  <div class="bottom"><div class="prog"></div><div class="swipe" style="opacity:0">.</div></div>
+</section>
+
+<script>
+const skills=[
+ ['i-bolt','#FF7A3D','#E0442A'],['i-grid','#5B8CFF','#3A5BE0'],['i-rocket','#FFB547','#FF7A3D'],['i-map','#4ADE9B','#14A46C'],
+ ['i-lens','#9B8CFF','#6A4FF0'],['i-cut','#FF6B9A','#D63C74'],['i-mem','#FF8A4C','#B8381E'],['i-spark','#FFC857','#E58A1F']];
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{
+  if(s.dataset.c){s.style.setProperty('--c',s.dataset.c);s.style.setProperty('--c2',s.dataset.c2);
+    // top counter for skill slides
+    const top=document.createElement('div');top.className='top';top.style.marginBottom='48px';
+    top.innerHTML=`<span class="tag">סקיל #${i}</span><span class="count"><b>${String(i+1).padStart(2,'0')}</b> / 10</span>`;
+    s.prepend(top);}
+  const p=s.querySelector('.prog');p.innerHTML=slides.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');
+});
+// cover staircase
+const st=document.getElementById('stairs');
+skills.forEach(([ic,c,c2],k)=>{
+  const h=80+k*38, a=.25+k*.1;
+  st.insertAdjacentHTML('beforeend',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div class="ico" style="--c:${c};--c2:${c2};width:84px;height:84px;border-radius:24px"><svg style="width:42px;height:42px"><use href="#${ic}"/></svg></div>
+    <div style="width:100%;height:${h}px;border-radius:22px 22px 8px 8px;background:linear-gradient(180deg,${c}${Math.round(a*255).toString(16).padStart(2,'0')},rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-family:Rubik;font-weight:800;font-size:30px;color:rgba(255,255,255,.75)">${k+1}</div></div>`);
+});
+// CTA grid
+const names=['i-have-adhd','astryx','brag','floorplan','rea-video','ponytail','claude-mem','skill-creator'];
+const g=document.getElementById('grid');
+skills.forEach(([ic,c,c2],k)=>g.insertAdjacentHTML('beforeend',`<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+  <div class="ico" style="--c:${c};--c2:${c2};width:150px;height:150px;border-radius:40px;transform:rotate(${[-4,3,-2,5,3,-5,4,-3][k]}deg)"><svg style="width:76px;height:76px"><use href="#${ic}"/></svg></div>
+  <span class="mono" style="font-size:19px;color:var(--mute)">/${names[k]}</span></div>`));
+</script>
+</body>
+</html>
