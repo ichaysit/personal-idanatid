@@ -5,7 +5,7 @@
 היי! 🙌 הנה מה שהבטחתי:
 
 כל 8 הסקילים ל‑Claude, עם הלינקים ופקודות התקנה שאפשר להעתיק בלחיצה 👇
-https://claude.ai/artifact/JTWVtfmX2XdEvViVVUuSA1
+https://ichaysit.github.io/personal-idanatid/skills/
 
 איך מתקינים, בקצרה:
 1. פותחים Claude Code
@@ -33,4 +33,4 @@ https://claude.ai/artifact/JTWVtfmX2XdEvViVVUuSA1
 אחר כך פותחים סשן חדש וכותבים / + שם הסקיל.
 
 כל הפקודות המדויקות, אחת‑אחת, כאן 👇
-https://claude.ai/artifact/JTWVtfmX2XdEvViVVUuSA1
+https://ichaysit.github.io/personal-idanatid/skills/
